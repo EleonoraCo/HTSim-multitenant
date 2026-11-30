@@ -220,3 +220,100 @@ cmake .. -DENABLE_TESTS=ON
 make -j4
 ctest
 ```
+## 4. Running Multi-Tenant Benchmarks (ATP vs. SwitchML)
+
+This section describes how to reproduce the comparative experimental suite between **SwitchML** (static SRAM partitioning) and **ATP** (shared dynamic SRAM pool with *best-effort bypass* and *worker bitmap* host-side fallback) on a 16-node Fat-Tree topology (`100 Gbps`, `ecmp` routing, `4150 B` MTU, `min RTO = 100.656 µs`).
+
+### Prerequisites and Working Directory
+
+Ensure the simulator has been compiled and navigate to the `datacenter` directory containing the `htsim_inc_uec` executable:
+
+```bash
+cd ~/HTSim-multitenant/2082947/uet-htsim/htsim/sim/datacenter
+```
+
+### Main CLI Parameters
+
+| Flag | Values | Description |
+| :--- | :--- | :--- |
+| `-nodes` | `16` | Total number of hosts in the Fat-Tree topology ($k=4$). |
+| `-strat` | `ecmp` | Multi-path routing strategy across switch tiers. |
+| `-tm` | `<file>.cm` | Traffic Matrix file defining the concurrent All-Reduce jobs. |
+| `-inc_mode` | `switchml` \| `atp` | Selects the In-Network Computing protocol to evaluate. |
+| `-sram_slots` | `24`, `48`, `96`, `256` | Total number of SRAM aggregation slots available per switch. |
+| `-end` | `500000` \| `1000000` | Maximum simulation duration in microseconds ($\mu\text{s}$). |
+
+### Available Multi-Tenant Workloads
+
+All workloads simulate **3 concurrent VGG-16 All-Reduce jobs** (`553.43 MB` per worker, `135,446` packets per flow) under different *straggler skew* regimes on the delayed nodes (`5`, `10`, `15`):
+
+* **`vgg16_3jobs_16n.cm` (No Skew, $\Delta t = 0\ \mu\text{s}$):** All `16` workers start transmitting simultaneously at $t = 0\ \mu\text{s}$.
+* **`vgg16_3jobs_16n_skew.cm` (Moderate Skew, $\Delta t = 30\ \mu\text{s}$):** Straggler workers start transmitting at $t = 30\ \mu\text{s}$ ($\Delta t < \text{min RTO}$).
+* **`vgg16_3jobs_16n_skew200.cm` (Severe Skew, $\Delta t = 200\ \mu\text{s}$):** Straggler workers start transmitting at $t = 200\ \mu\text{s}$ ($\Delta t > \text{min RTO}$).
+
+*(Note: If `vgg16_3jobs_16n_skew200.cm` is not yet present in `datacenter/`, generate it from the $30\ \mu\text{s}$ skew matrix via `sed 's/start 30/start 200/' vgg16_3jobs_16n_skew.cm > vgg16_3jobs_16n_skew200.cm`.)*
+
+---
+
+### Running Individual Tests
+
+#### 1. Synchronous Regime — No Skew ($0\ \mu\text{s}$)
+```bash
+# SwitchML
+./htsim_inc_uec -nodes 16 -strat ecmp -tm vgg16_3jobs_16n.cm -inc_mode switchml -sram_slots 48 -end 500000
+
+# ATP
+./htsim_inc_uec -nodes 16 -strat ecmp -tm vgg16_3jobs_16n.cm -inc_mode atp -sram_slots 48 -end 500000
+```
+
+#### 2. Moderate Skew Regime ($30\ \mu\text{s} < \text{min RTO}$)
+```bash
+# SwitchML
+./htsim_inc_uec -nodes 16 -strat ecmp -tm vgg16_3jobs_16n_skew.cm -inc_mode switchml -sram_slots 48 -end 1000000
+
+# ATP
+./htsim_inc_uec -nodes 16 -strat ecmp -tm vgg16_3jobs_16n_skew.cm -inc_mode atp -sram_slots 48 -end 1000000
+```
+
+#### 3. Severe Skew Regime ($200\ \mu\text{s} > \text{min RTO}$)
+```bash
+# SwitchML
+./htsim_inc_uec -nodes 16 -strat ecmp -tm vgg16_3jobs_16n_skew200.cm -inc_mode switchml -sram_slots 48 -end 1000000
+
+# ATP
+./htsim_inc_uec -nodes 16 -strat ecmp -tm vgg16_3jobs_16n_skew200.cm -inc_mode atp -sram_slots 48 -end 1000000
+```
+
+*(Replace `-sram_slots 48` with `24`, `96`, or `256` to evaluate scalability across different switch SRAM capacities.)*
+
+---
+
+### Running the Full Experimental Matrix (`24`, `48`, `96`, `256` Slots)
+
+To automatically run all `24` experiments (4 SRAM capacities $\times$ 3 skew regimes $\times$ 2 protocols) and store the logs in a dedicated folder:
+
+```bash
+mkdir -p results_multitenant
+
+for SLOTS in 24 48 96 256; do
+  for MODE in switchml atp; do
+    ./htsim_inc_uec -nodes 16 -strat ecmp -tm vgg16_3jobs_16n.cm -inc_mode $MODE -sram_slots $SLOTS -end 500000 \
+      > "results_multitenant/${MODE}_noskew_${SLOTS}slots.log"
+
+    ./htsim_inc_uec -nodes 16 -strat ecmp -tm vgg16_3jobs_16n_skew.cm -inc_mode $MODE -sram_slots $SLOTS -end 1000000 \
+      > "results_multitenant/${MODE}_skew30_${SLOTS}slots.log"
+
+    ./htsim_inc_uec -nodes 16 -strat ecmp -tm vgg16_3jobs_16n_skew200.cm -inc_mode $MODE -sram_slots $SLOTS -end 1000000 \
+      > "results_multitenant/${MODE}_skew200_${SLOTS}slots.log"
+  done
+done
+```
+
+### Interpreting Simulation Output
+
+At the end of each simulation run, the final summary lines report the key transport and in-network aggregation metrics:
+
+* **`finished at <t>` (`in_flight now 0`):** Reports the *Job Completion Time* (JCT) in microseconds for each completed worker flow; the absence of `finished` lines indicates a job stall before `-end`.
+* **`Rtx`:** Total number of retransmitted packets at the UEC/NSCC transport layer.
+* **`SRAM Static Drops`:** Packets dropped by switches due to SRAM slot exhaustion or hash collisions (always `0` in `atp` mode due to the *best-effort bypass* fallback).
+* **`ATP Bypassed Packets`:** Packets forwarded unicast in *best-effort bypass* mode toward endpoints for host-side reduction when the switch's shared SRAM pool is temporarily full.

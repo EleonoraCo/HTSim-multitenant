@@ -1,0 +1,96 @@
+no_of_nodes 16
+traffic matrix input file: vgg16_3jobs_16n.cm
+INC Protocol Mode: SwitchML (Static Partitioned SRAM)
+SwitchML Static SRAM slots per switch: 48
+endtime(us) 500000
+Packet size (MTU) is 4150
+Parsed args
+Logging to logout.dat
+Linkspeed set to 100Gbps
+Loading connection matrix from  vgg16_3jobs_16n.cm
+Nodes: 16 Connections: 16 Triggers: 0 Failures: 0
+Automatic queue sizing enabled trimming queue-size-to-bdp-factor is 1xBDP
+Fat Tree topology (0) with 1us links and 0us switching latency for 6us diameter latency.
+Set params 16
+_no_of_nodes 16
+K 4
+Queue type 3
+Tier 0 QueueSize Down 178450 bytes
+Tier 0 QueueSize Up 178450 bytes
+Tier 1 QueueSize Down 178450 bytes
+Tier 1 QueueSize Up 178450 bytes
+Tier 2 QueueSize Down 178450 bytes
+Setting min RTO to 100.656
+Setting ECN to parameters low 37350 high 145250 enable on tor downlink 1
+IncFatTreeTopologyCfg NCORE=4 NAGG=8 NTOR=8 NSRV=16 NPOD=4 tor_switches_per_pod=2 agg_switches_per_pod=2 tiers=3 host_per_pod=4 enabled_ecn=1 enable_ecn_on_tor_downlink=1 ecn_low=37350 ecn_high=145250 num_failed_links=0 failed_link_ratio=0.25 no_of_nodes=16 hop_latency=1000000 switch_latency=0 diameter_latency=6000000 diameter=6 tier=0 link_latency=0 switch_latencies=0 bundlesize=1 downlink_speeds=100000000000 oversub=1 radix_down=2 queue_down=178450 radix_up=2 queue_up=178450 tier=1 link_latency=0 switch_latencies=0 bundlesize=1 downlink_speeds=100000000000 oversub=1 radix_down=2 queue_down=178450 radix_up=2 queue_up=178450 tier=2 link_latency=0 switch_latencies=0 bundlesize=1 downlink_speeds=100000000000 oversub=1 radix_down=4 queue_down=178450
+queue_id 2 ecn_low 37350 ecn_high 145250
+network_max_unloaded_rtt 14.0227
+Initializing static NSCC parameters: _reference_network_linkspeed=100000000000 _reference_network_rtt=12000000 _reference_network_bdp=150000 _target_Qdelay=10517040 _network_linkspeed=100000000000 _network_rtt=14022720 _network_bdp=175284 _qa_gate=2^3 _qa_threshold=4.20682e+07 _scaling_factor_a=1.16856 _scaling_factor_b=0.87642 _alpha=0.00159158 _fi=23873.7 _eta=716.21 _qa_scaling=1 _gamma=0.8 _fi_scale=0.29214 _delay_alpha=0.0125 _adjust_period_threshold=14022720 _adjust_bytes_threshold=33200
+Initialize per-instance NSCC parameters: flowid 1 _base_rtt=14022720 _base_bdp=175284 _bdp=175284 _min_cwnd=4150 _maxwnd=262926 _cwnd=262926
+INC_SRC [UecIncSrc 0] Initialized for All-Reduce Job.
+Initialize per-instance NSCC parameters: flowid 2 _base_rtt=14022720 _base_bdp=175284 _bdp=175284 _min_cwnd=4150 _maxwnd=262926 _cwnd=262926
+INC_SRC [UecIncSrc 1] Initialized for All-Reduce Job.
+Initialize per-instance NSCC parameters: flowid 3 _base_rtt=14022720 _base_bdp=175284 _bdp=175284 _min_cwnd=4150 _maxwnd=262926 _cwnd=262926
+INC_SRC [UecIncSrc 2] Initialized for All-Reduce Job.
+Initialize per-instance NSCC parameters: flowid 4 _base_rtt=14022720 _base_bdp=175284 _bdp=175284 _min_cwnd=4150 _maxwnd=262926 _cwnd=262926
+INC_SRC [UecIncSrc 3] Initialized for All-Reduce Job.
+Initialize per-instance NSCC parameters: flowid 5 _base_rtt=14022720 _base_bdp=175284 _bdp=175284 _min_cwnd=4150 _maxwnd=262926 _cwnd=262926
+INC_SRC [UecIncSrc 4] Initialized for All-Reduce Job.
+Initialize per-instance NSCC parameters: flowid 6 _base_rtt=14022720 _base_bdp=175284 _bdp=175284 _min_cwnd=4150 _maxwnd=262926 _cwnd=262926
+INC_SRC [UecIncSrc 5] Initialized for All-Reduce Job.
+Initialize per-instance NSCC parameters: flowid 7 _base_rtt=14022720 _base_bdp=175284 _bdp=175284 _min_cwnd=4150 _maxwnd=262926 _cwnd=262926
+INC_SRC [UecIncSrc 6] Initialized for All-Reduce Job.
+Initialize per-instance NSCC parameters: flowid 8 _base_rtt=14022720 _base_bdp=175284 _bdp=175284 _min_cwnd=4150 _maxwnd=262926 _cwnd=262926
+INC_SRC [UecIncSrc 7] Initialized for All-Reduce Job.
+Initialize per-instance NSCC parameters: flowid 9 _base_rtt=14022720 _base_bdp=175284 _bdp=175284 _min_cwnd=4150 _maxwnd=262926 _cwnd=262926
+INC_SRC [UecIncSrc 8] Initialized for All-Reduce Job.
+Initialize per-instance NSCC parameters: flowid 10 _base_rtt=14022720 _base_bdp=175284 _bdp=175284 _min_cwnd=4150 _maxwnd=262926 _cwnd=262926
+INC_SRC [UecIncSrc 9] Initialized for All-Reduce Job.
+Initialize per-instance NSCC parameters: flowid 11 _base_rtt=14022720 _base_bdp=175284 _bdp=175284 _min_cwnd=4150 _maxwnd=262926 _cwnd=262926
+INC_SRC [UecIncSrc 10] Initialized for All-Reduce Job.
+Initialize per-instance NSCC parameters: flowid 12 _base_rtt=14022720 _base_bdp=175284 _bdp=175284 _min_cwnd=4150 _maxwnd=262926 _cwnd=262926
+INC_SRC [UecIncSrc 11] Initialized for All-Reduce Job.
+Initialize per-instance NSCC parameters: flowid 13 _base_rtt=14022720 _base_bdp=175284 _bdp=175284 _min_cwnd=4150 _maxwnd=262926 _cwnd=262926
+INC_SRC [UecIncSrc 12] Initialized for All-Reduce Job.
+Initialize per-instance NSCC parameters: flowid 14 _base_rtt=14022720 _base_bdp=175284 _bdp=175284 _min_cwnd=4150 _maxwnd=262926 _cwnd=262926
+INC_SRC [UecIncSrc 13] Initialized for All-Reduce Job.
+Initialize per-instance NSCC parameters: flowid 15 _base_rtt=14022720 _base_bdp=175284 _bdp=175284 _min_cwnd=4150 _maxwnd=262926 _cwnd=262926
+INC_SRC [UecIncSrc 14] Initialized for All-Reduce Job.
+Initialize per-instance NSCC parameters: flowid 16 _base_rtt=14022720 _base_bdp=175284 _bdp=175284 _min_cwnd=4150 _maxwnd=262926 _cwnd=262926
+INC_SRC [UecIncSrc 15] Initialized for All-Reduce Job.
+Starting simulation
+Flow Uec_0_-1 flowId 1 UecIncSrc 0 starting at 0
+Flow Uec_1_-1 flowId 2 UecIncSrc 1 starting at 0
+Flow Uec_2_-1 flowId 3 UecIncSrc 2 starting at 0
+Flow Uec_3_-1 flowId 4 UecIncSrc 3 starting at 0
+Flow Uec_4_-1 flowId 5 UecIncSrc 4 starting at 0
+Flow Uec_5_-1 flowId 6 UecIncSrc 5 starting at 0
+Flow Uec_6_-1 flowId 7 UecIncSrc 6 starting at 0
+Flow Uec_7_-1 flowId 8 UecIncSrc 7 starting at 0
+Flow Uec_8_-1 flowId 9 UecIncSrc 8 starting at 0
+Flow Uec_9_-1 flowId 10 UecIncSrc 9 starting at 0
+Flow Uec_10_-1 flowId 11 UecIncSrc 10 starting at 0
+Flow Uec_11_-1 flowId 12 UecIncSrc 11 starting at 0
+Flow Uec_12_-1 flowId 13 UecIncSrc 12 starting at 0
+Flow Uec_13_-1 flowId 14 UecIncSrc 13 starting at 0
+Flow Uec_14_-1 flowId 15 UecIncSrc 14 starting at 0
+Flow Uec_15_-1 flowId 16 UecIncSrc 15 starting at 0
+........Flow Uec_0_-1 flowId 1 UecIncSrc 0 finished at 403889 total messages 1 total packets 135446 RTS 0 total bytes 553432356 in_flight now 0 fair_inc 0 prop_inc 11746 fast_inc 163902920 eta_inc 19330568 multi_dec -0 quick_dec -0 nack_dec -0
+Flow Uec_1_-1 flowId 2 UecIncSrc 1 finished at 403889 total messages 1 total packets 135446 RTS 0 total bytes 553432356 in_flight now 0 fair_inc 0 prop_inc 11746 fast_inc 163902920 eta_inc 19330568 multi_dec -0 quick_dec -0 nack_dec -0
+Flow Uec_2_-1 flowId 3 UecIncSrc 2 finished at 403889 total messages 1 total packets 135446 RTS 0 total bytes 553432356 in_flight now 0 fair_inc 0 prop_inc 11746 fast_inc 163902920 eta_inc 19330568 multi_dec -0 quick_dec -0 nack_dec -0
+Flow Uec_3_-1 flowId 4 UecIncSrc 3 finished at 403889 total messages 1 total packets 135446 RTS 0 total bytes 553432356 in_flight now 0 fair_inc 0 prop_inc 11746 fast_inc 163902920 eta_inc 19330568 multi_dec -0 quick_dec -0 nack_dec -0
+Flow Uec_4_-1 flowId 5 UecIncSrc 4 finished at 403889 total messages 1 total packets 135446 RTS 0 total bytes 553432356 in_flight now 0 fair_inc 0 prop_inc 11746 fast_inc 163902920 eta_inc 19330568 multi_dec -0 quick_dec -0 nack_dec -0
+Flow Uec_5_-1 flowId 6 UecIncSrc 5 finished at 403889 total messages 1 total packets 135446 RTS 0 total bytes 553432356 in_flight now 0 fair_inc 0 prop_inc 11746 fast_inc 163902920 eta_inc 19330568 multi_dec -0 quick_dec -0 nack_dec -0
+Flow Uec_6_-1 flowId 7 UecIncSrc 6 finished at 403889 total messages 1 total packets 135446 RTS 0 total bytes 553432356 in_flight now 0 fair_inc 0 prop_inc 11746 fast_inc 163902920 eta_inc 19330568 multi_dec -0 quick_dec -0 nack_dec -0
+Flow Uec_7_-1 flowId 8 UecIncSrc 7 finished at 403889 total messages 1 total packets 135446 RTS 0 total bytes 553432356 in_flight now 0 fair_inc 0 prop_inc 11746 fast_inc 163902920 eta_inc 19330568 multi_dec -0 quick_dec -0 nack_dec -0
+Flow Uec_8_-1 flowId 9 UecIncSrc 8 finished at 403889 total messages 1 total packets 135446 RTS 0 total bytes 553432356 in_flight now 0 fair_inc 0 prop_inc 11746 fast_inc 163902920 eta_inc 19330568 multi_dec -0 quick_dec -0 nack_dec -0
+Flow Uec_9_-1 flowId 10 UecIncSrc 9 finished at 403889 total messages 1 total packets 135446 RTS 0 total bytes 553432356 in_flight now 0 fair_inc 0 prop_inc 11746 fast_inc 163902920 eta_inc 19330568 multi_dec -0 quick_dec -0 nack_dec -0
+Flow Uec_10_-1 flowId 11 UecIncSrc 10 finished at 403889 total messages 1 total packets 135446 RTS 0 total bytes 553432356 in_flight now 0 fair_inc 0 prop_inc 11746 fast_inc 163902920 eta_inc 19330568 multi_dec -0 quick_dec -0 nack_dec -0
+Flow Uec_11_-1 flowId 12 UecIncSrc 11 finished at 403889 total messages 1 total packets 135446 RTS 0 total bytes 553432356 in_flight now 0 fair_inc 0 prop_inc 11746 fast_inc 163902920 eta_inc 19330568 multi_dec -0 quick_dec -0 nack_dec -0
+Flow Uec_12_-1 flowId 13 UecIncSrc 12 finished at 403889 total messages 1 total packets 135446 RTS 0 total bytes 553432356 in_flight now 0 fair_inc 0 prop_inc 11746 fast_inc 163902920 eta_inc 19330568 multi_dec -0 quick_dec -0 nack_dec -0
+Flow Uec_13_-1 flowId 14 UecIncSrc 13 finished at 403889 total messages 1 total packets 135446 RTS 0 total bytes 553432356 in_flight now 0 fair_inc 0 prop_inc 11746 fast_inc 163902920 eta_inc 19330568 multi_dec -0 quick_dec -0 nack_dec -0
+Flow Uec_14_-1 flowId 15 UecIncSrc 14 finished at 403889 total messages 1 total packets 135446 RTS 0 total bytes 553432356 in_flight now 0 fair_inc 0 prop_inc 11746 fast_inc 163902920 eta_inc 19330568 multi_dec -0 quick_dec -0 nack_dec -0
+Flow Uec_15_-1 flowId 16 UecIncSrc 15 finished at 403889 total messages 1 total packets 135446 RTS 0 total bytes 553432356 in_flight now 0 fair_inc 0 prop_inc 11746 fast_inc 163902920 eta_inc 19330568 multi_dec -0 quick_dec -0 nack_dec -0
+.Done
+New: 2167136 Rtx: 0 RTS: 0 Bounced: 0 ACKs: 2167136 NACKs: 0 Pulls: 0 sleek_pkts: 0
+INC Mode: SwitchML | SRAM total slots: 48 | SRAM Static Drops: 0 | ATP Bypassed Packets: 0
